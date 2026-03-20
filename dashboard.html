@@ -80,9 +80,10 @@
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                     </button>
                     <h1 class="page-title" id="currentPageTitle">Dashboard</h1>
-                    <div class="header-actions">
-                        <button class="btn-icon">
+                    <div class="header-actions" style="position: relative;">
+                        <button class="btn-icon btn-icon-notif" style="position: relative;">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                            <span class="notif-badge">2</span>
                         </button>
                     </div>
                 </header>
@@ -103,7 +104,7 @@
                             </div>
                             <div class="stat-info">
                                 <p class="stat-label">Active Bids</p>
-                                <h3 class="stat-value">3</h3>
+                                <h3 class="stat-value" id="dashboardActiveBids">0</h3>
                             </div>
                         </div>
                         <div class="stat-card">
@@ -112,7 +113,7 @@
                             </div>
                             <div class="stat-info">
                                 <p class="stat-label">Won Contracts</p>
-                                <h3 class="stat-value">1</h3>
+                                <h3 class="stat-value" id="dashboardWonContracts">0</h3>
                             </div>
                         </div>
                         <div class="stat-card">
@@ -121,7 +122,7 @@
                             </div>
                             <div class="stat-info">
                                 <p class="stat-label">Pending Reviews</p>
-                                <h3 class="stat-value">2</h3>
+                                <h3 class="stat-value" id="dashboardPendingReviews">0</h3>
                             </div>
                         </div>
                         <div class="stat-card">
@@ -149,7 +150,7 @@
                             <div class="section-heading">
                                 <h3>Recent Activity</h3>
                             </div>
-                            <div class="activity-feed">
+                            <div class="activity-feed" id="activityFeed">
                                 <div class="activity-item">
                                     <div class="activity-dot bg-blue"></div>
                                     <div class="activity-content">
@@ -164,6 +165,13 @@
                                         <small>2 days ago</small>
                                     </div>
                                 </div>
+                                <div class="activity-item">
+                                    <div class="activity-dot bg-yellow"></div>
+                                    <div class="activity-content">
+                                        <p>New tender matching your profile</p>
+                                        <small>3 days ago</small>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -174,7 +182,7 @@
                     <div class="app-search-bar">
                         <div class="search-input-wrapper">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                            <input type="text" id="appSearchInput" placeholder="Search tenders by keyword..." class="app-search-input">
+                            <input type="text" id="appSearchInput" placeholder="Search tenders by keyword, agency..." class="app-search-input">
                         </div>
                         <select id="appCategoryFilter" class="app-filter-select">
                             <option value="all">All Categories</option>
@@ -182,6 +190,8 @@
                             <option value="Construction">Construction</option>
                             <option value="Defense">Defense</option>
                             <option value="Design">Design</option>
+                            <option value="Consulting">Consulting</option>
+                            <option value="Maintenance">Maintenance</option>
                         </select>
                     </div>
                     
@@ -223,11 +233,11 @@
                             <div class="detail-section">
                                 <h3>Attached Documents</h3>
                                 <div class="doc-list">
-                                    <a href="#" class="doc-item">
+                                    <a href="#" class="doc-item" onclick="event.preventDefault(); showToast('Document download started.', 'info');">
                                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                                         RFP_Guidelines_v2.pdf (2.4 MB)
                                     </a>
-                                    <a href="#" class="doc-item">
+                                    <a href="#" class="doc-item" onclick="event.preventDefault(); showToast('Document download started.', 'info');">
                                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                                         Pricing_Matrix_Template.xlsx (1.1 MB)
                                     </a>
@@ -263,12 +273,12 @@
                                 </div>
                                 <div class="form-group">
                                     <label>Contact Person</label>
-                                    <input type="text" class="form-control" value="User" required>
+                                    <input type="text" id="bidContactPerson" class="form-control" value="User" required>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label>Bid Amount ($)</label>
-                                <input type="number" id="bidAmount" class="form-control" placeholder="e.g. 50000" required>
+                                <input type="number" id="bidAmount" class="form-control" placeholder="e.g. 50000" required min="1">
                             </div>
                             <div class="form-group">
                                 <label>Proposal Summary / Cover Letter</label>
@@ -292,7 +302,7 @@
 
                 <!-- My Bids View -->
                 <div id="view-my-bids" class="app-view hidden">
-                    <div class="form-card">
+                    <div class="form-card" style="max-width: 100%;">
                         <h2 class="mb-6">My Submitted Bids</h2>
                         <div class="table-responsive">
                             <table class="data-table">
@@ -337,9 +347,9 @@
                             </div>
                         </div>
                         <div class="profile-content">
-                            <div class="form-card">
+                            <div class="form-card" style="max-width: 100%;">
                                 <h3 class="border-b pb-4 mb-4">Company Profile</h3>
-                                <form>
+                                <form id="profileForm" onsubmit="event.preventDefault();">
                                     <div class="form-row">
                                         <div class="form-group">
                                             <label>Company Name</label>
@@ -347,7 +357,7 @@
                                         </div>
                                         <div class="form-group">
                                             <label>Registration Number</label>
-                                            <input type="text" class="form-control" value="TX-9381-001">
+                                            <input type="text" id="profileRegNum" class="form-control" value="TX-9381-001">
                                         </div>
                                     </div>
                                     <div class="form-row">
@@ -357,6 +367,8 @@
                                                 <option>IT & Software Services</option>
                                                 <option>Construction</option>
                                                 <option>Consulting</option>
+                                                <option>Maintenance</option>
+                                                <option>Defense</option>
                                             </select>
                                         </div>
                                         <div class="form-group">
@@ -380,7 +392,7 @@
                                     </div>
 
                                     <div class="form-actions mt-6 text-right">
-                                        <button type="button" class="btn btn-primary px-8">Save Profile Updates</button>
+                                        <button type="button" class="btn btn-primary px-8" id="profileSaveBtn">Save Profile Updates</button>
                                     </div>
                                 </form>
                             </div>
@@ -391,6 +403,9 @@
             </main>
         </div> <!-- End app-layout -->
     </div> <!-- End app-container -->
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
 
     <!-- Supabase CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
